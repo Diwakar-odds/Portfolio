@@ -17,9 +17,9 @@ interface VariableProximityTextProps {
 }
 
 const DEFAULT_AXES: FontAxisRange[] = [
-  { axis: 'wght', from: 360, to: 950 },
-  { axis: 'wdth', from: 94, to: 132 },
-  { axis: 'opsz', from: 72, to: 144 },
+  { axis: 'wght', from: 700, to: 1000 },
+  { axis: 'wdth', from: 102, to: 148 },
+  { axis: 'opsz', from: 96, to: 144 },
 ];
 
 const computeFalloff = (distance: number, radius: number, falloff: 'linear' | 'exponential' | 'gaussian'): number => {
