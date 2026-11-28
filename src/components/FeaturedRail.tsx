@@ -78,7 +78,7 @@ export const FeaturedRail: React.FC<FeaturedRailProps> = ({ onSelectProject, onS
         {/* Compact Section Header + Sliding Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3.5 border-b border-[var(--border-hairline)]">
           <div>
-            <div className="font-mono-label text-[var(--accent)]">// 01. FEATURED SYSTEMS RAIL</div>
+            <div className="font-mono-label text-[var(--accent)]">// 02. FEATURED SYSTEMS RAIL</div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1 leading-tight">
               Production Builds &amp; <span className="font-serif-italic font-normal">Architecture</span>
             </h2>

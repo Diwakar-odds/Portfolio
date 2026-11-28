@@ -8,7 +8,7 @@ export const OpenSourceProof: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
           <div>
-            <div className="font-mono-label text-[var(--accent)]">// 04. OPEN SOURCE &amp; VERIFIED CREDENTIALS</div>
+            <div className="font-mono-label text-[var(--accent)]">// 05. OPEN SOURCE &amp; VERIFIED CREDENTIALS</div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1">
               Community PRs &amp; <span className="font-serif-italic font-normal">Engineering Proof</span>
             </h2>

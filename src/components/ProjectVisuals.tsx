@@ -51,7 +51,7 @@ export const ProjectVisual: React.FC<VisualProps> = ({ visualType, compact = fal
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--ink-secondary)]">
             <span>AUDIO: pycaw -65%</span>
             <span>DAG: SQLite WAL</span>
-            <span className="text-right">MODULES: 766</span>
+            <span className="text-right">FILES: 993</span>
           </div>
         </div>
       );
@@ -274,6 +274,66 @@ export const ProjectVisual: React.FC<VisualProps> = ({ visualType, compact = fal
           <div className="flex items-center justify-between pt-2 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--ink-secondary)]">
             <span>NORMALIZED SQL</span>
             <span>REACT + NODE</span>
+          </div>
+        </div>
+      );
+
+    case 'tune-flow':
+      return (
+        <div
+          className={`relative w-full ${heightClass} border border-[var(--border-hairline)] bg-[var(--bg-void)] flex flex-col justify-between overflow-hidden`}
+          role="img"
+          aria-label="TuneFlow Web Audio 10-band biquad EQ and Express MongoDB streaming architecture"
+        >
+          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
+            <span>WEB AUDIO // 10-BAND BIQUAD EQ</span>
+            <span className="text-[var(--accent)]">FFT 2048</span>
+          </div>
+
+          <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 my-auto font-mono text-[11px] space-y-1.5">
+            <div className="flex justify-between text-[var(--ink-primary)]">
+              <span>60Hz → 16kHz Peaking Nodes</span>
+              <span className="text-[var(--accent)]">DSP CHAIN</span>
+            </div>
+            <div className="flex justify-between text-[var(--ink-secondary)] text-[10px]">
+              <span>Express + Helmet + RateLimit</span>
+              <span>MongoDB + Presets</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--ink-secondary)]">
+            <span>TONE.JS + SUPABASE</span>
+            <span>8.5K LOC</span>
+          </div>
+        </div>
+      );
+
+    case 'chatflow':
+      return (
+        <div
+          className={`relative w-full ${heightClass} border border-[var(--border-hairline)] bg-[var(--bg-void)] flex flex-col justify-between overflow-hidden`}
+          role="img"
+          aria-label="ChatFlow Socket.io real-time messaging and Simple-Peer WebRTC call architecture"
+        >
+          <div className="flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
+            <span>EXPRESS 5 + SOCKET.IO // MERN</span>
+            <span className="text-[var(--accent)]">WEBRTC P2P</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 my-auto font-mono text-[11px]">
+            <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
+              <div className="text-[var(--ink-primary)] font-semibold">Socket Rooms</div>
+              <div className="text-[var(--ink-muted)] text-[10px] mt-1">Typing · Read · Broadcast</div>
+            </div>
+            <div className="border border-[var(--accent)] bg-[var(--accent-tint)] p-2.5">
+              <div className="text-[var(--accent)] font-semibold">Simple-Peer Call</div>
+              <div className="text-[var(--ink-primary)] text-[10px] mt-1">P2P Audio + Video</div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--ink-secondary)]">
+            <span>SWAGGER /DOCS + JWT</span>
+            <span>4.9K LOC</span>
           </div>
         </div>
       );

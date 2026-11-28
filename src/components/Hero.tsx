@@ -240,10 +240,10 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
         {/* Key Proof Metrics Strip */}
         <div className="hero-stagger grid grid-cols-2 lg:grid-cols-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] mt-3.5">
           {[
-            { label: 'Core Desktop AI Suite', value: '766 Files', sub: 'PULSAR Dual-Process OS' },
+            { label: 'Active Internship', value: 'Spiral Infra', sub: 'Team CogniBloom · Oct ’26–Jan ’27' },
+            { label: 'Core Desktop AI Suite', value: '993 Files', sub: 'PULSAR 14-Agent OS' },
             { label: 'ECSoC 2026 OSS', value: '197+ PRs', sub: '300 Total PRs Tracked' },
-            { label: 'DSA & SQL Verification', value: '250+ Solved', sub: 'LeetCode + HackerRank SQL Adv' },
-            { label: 'Shipped Systems', value: '8+ Projects', sub: 'Python · MCP · TypeScript · Next' },
+            { label: 'DSA & Shipped Work', value: '250+ / 10', sub: 'DSA Solved · 10 Shipped Systems' },
           ].map((stat, i) => (
             <div
               key={stat.label}

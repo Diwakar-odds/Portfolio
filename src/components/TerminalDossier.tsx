@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Terminal } from 'lucide-react';
-import { OPEN_SOURCE_DATA, PROFILE, PROJECTS, type ProjectCaseStudy } from '../data/portfolioData';
+import { INTERNSHIP_EXPERIENCE, OPEN_SOURCE_DATA, PROFILE, PROJECTS, type ProjectCaseStudy } from '../data/portfolioData';
 
 interface TerminalDossierProps {
   onSelectProject: (project: ProjectCaseStudy) => void;
@@ -12,7 +12,7 @@ interface LogEntry {
   output: string[];
 }
 
-const QUICK_COMMANDS = ['whoami', 'ls projects', 'inspect pulsar', 'oss', 'skills', 'resume', 'theme', 'clear'];
+const QUICK_COMMANDS = ['whoami', 'experience', 'ls projects', 'inspect pulsar', 'oss', 'skills', 'resume', 'theme', 'clear'];
 
 export const TerminalDossier: React.FC<TerminalDossierProps> = ({ onSelectProject, onToggleTheme }) => {
   const [input, setInput] = useState('');
@@ -44,7 +44,8 @@ export const TerminalDossier: React.FC<TerminalDossierProps> = ({ onSelectProjec
       lines = [
         'Available commands:',
         '  whoami            -> Identity, degree & role summary',
-        '  ls projects       -> List all 8 verified systems',
+        '  experience / exp  -> Spiral Infra (Team CogniBloom) internship details',
+        '  ls projects       -> List all 10 verified systems',
         '  inspect <name>    -> Open interactive case study modal (e.g. inspect pulsar)',
         '  oss               -> ECSoC 2026 & GitHub PR breakdown',
         '  skills            -> Core Python / AI / Backend / Frontend stack',
@@ -53,9 +54,17 @@ export const TerminalDossier: React.FC<TerminalDossierProps> = ({ onSelectProjec
         '  theme             -> Switch Obsidian Dark / Archival Paper theme',
         '  clear             -> Clear terminal output',
       ];
+    } else if (lower === 'experience' || lower === 'exp') {
+      lines = [
+        `${INTERNSHIP_EXPERIENCE.company} (${INTERNSHIP_EXPERIENCE.team}) — ${INTERNSHIP_EXPERIENCE.role}`,
+        `Duration : ${INTERNSHIP_EXPERIENCE.period} (${INTERNSHIP_EXPERIENCE.mode})`,
+        'Focus    : FastAPI/DRF backends, Groq/Gemini Socratic SSE, Neon pgvector HNSW,',
+        '           Celery + Redis Streams, Google OAuth/2FA, React/TypeScript Studio UI',
+      ];
     } else if (lower === 'whoami') {
       lines = [
         `${PROFILE.name} | ${PROFILE.roleTitle}`,
+        `Current  : ${INTERNSHIP_EXPERIENCE.role} @ ${INTERNSHIP_EXPERIENCE.company} (${INTERNSHIP_EXPERIENCE.period})`,
         `${PROFILE.education.degree} · ${PROFILE.education.college} (${PROFILE.education.cgpa})`,
         `Status: ${PROFILE.availability}`,
       ];
@@ -114,7 +123,7 @@ export const TerminalDossier: React.FC<TerminalDossierProps> = ({ onSelectProjec
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-4">
-            <div className="font-mono-label text-[var(--accent)]">// 03. INTERACTIVE SHELL</div>
+            <div className="font-mono-label text-[var(--accent)]">// 04. INTERACTIVE SHELL</div>
             <h2 className="text-section-lg font-bold text-[var(--ink-primary)]">
               Query the <span className="font-serif-italic font-normal">Dossier</span>
             </h2>

@@ -86,6 +86,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     };
 
     const base: PaletteCommand[] = [
+      { id: 'nav-exp', label: 'Go to Work Experience (Spiral Infra)', group: 'Navigate', action: () => jump('experience') },
       { id: 'nav-work', label: 'Go to Featured Systems Rail', group: 'Navigate', action: () => jump('work') },
       { id: 'nav-archive', label: 'Go to Engineering Archive', group: 'Navigate', action: () => jump('archive') },
       { id: 'nav-cli', label: 'Jump to Interactive Shell CLI', group: 'Navigate', action: () => jump('cli') },

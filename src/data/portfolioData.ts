@@ -32,7 +32,9 @@ export interface ProjectCaseStudy {
     | 'jobjugaad'
     | 'tea-spill'
     | 'ollama-mcp'
-    | 'brain-buddy';
+    | 'brain-buddy'
+    | 'tune-flow'
+    | 'chatflow';
   architectureNodes: ArchitectureNode[];
   codeSnippet: {
     filename: string;
@@ -80,20 +82,71 @@ export const PROFILE = {
 
 export const MARQUEE_TOKENS = [
   'PYTHON 3.10+',
-  'FASTAPI & ASYNCIO',
+  'FASTAPI & DJANGO DRF',
+  'SOCRATIC SSE & AI GATEWAYS',
+  'CELERY & REDIS STREAMS',
+  'NEON POSTGRESQL & PGVECTOR',
   'LANGGRAPH & AGENTIC DAGs',
   'LOCAL GGUF / LLAMA.CPP',
   'MODEL CONTEXT PROTOCOL',
   'PYTORCH & TRANSFORMERS',
-  'RAG & VECTOR DBs',
-  'PANDAS, NUMPY & EDA',
-  'REST APIS & WEBSOCKETS',
-  'TYPESCRIPT & NEXT.JS',
-  'POSTGRESQL & REDIS',
+  'OAUTH 2.0, 2FA & RATE LIMITING',
+  'TYPESCRIPT & REACT / NEXT.JS',
   'DOCKER & GITHUB ACTIONS',
   'C++ & DSA (250+)',
   '197+ ECSoC26 OSS PRs',
 ];
+
+export const INTERNSHIP_EXPERIENCE = {
+  company: 'Spiral Infra',
+  team: 'Team CogniBloom',
+  role: 'Full-Stack, Backend & AI Engineering Intern',
+  period: '05 Oct 2026 — 05 Jan 2027',
+  duration: '3 Months (Active)',
+  mode: 'Remote · Full-Stack & AI Core',
+  scopeTag: 'Offer Role: Full Stack Developer Intern',
+  summary:
+    'Owning end-to-end backend, AI gateway orchestration, and frontend studio features for CogniBloom — an AI-native Socratic learning platform built on Python, FastAPI/DRF, Neon PostgreSQL + pgvector, Redis, and React/TypeScript.',
+  pillars: [
+    {
+      area: '01 // AI Gateways & Streaming',
+      title: 'Multi-Provider Socratic SSE & Embeddings',
+      description:
+        'Wired Groq + Gemini multi-provider failover, live model discovery, 768-dim Matryoshka embeddings with pgvector HNSW indexing, and async SSE pipelines across Learn, Challenge, and Feynman endpoints.',
+    },
+    {
+      area: '02 // Backend, DAG & Workers',
+      title: 'Graph Engine, Celery & Redis Streams',
+      description:
+        'Built 21-table Phase 1 & 2 database workflows, Kahn cycle-checked concept DAGs, 3-stage deterministic merge funnel, Redis write-behind event buffers, OCC checkpoints, and Celery revisit schedulers.',
+    },
+    {
+      area: '03 // Auth, Security & Infra',
+      title: 'OAuth 2.0, 2FA, Throttling & CI Gates',
+      description:
+        'Delivered Google OAuth, Email OTP login & 2FA, password reset flows, SMTP templates, 429 rate limiting, AST PR review automation, health probes, and Render/Netlify/Docker deployment specs.',
+    },
+    {
+      area: '04 // Full-Stack Studio UI',
+      title: 'React + TypeScript Pedagogical Canvas',
+      description:
+        'Engineered the Studio launcher, RichMathText renderer, dynamic Kahn DAG modal, OCC checkpoints drawer, and multi-mode auth UI integrated directly with live backend APIs.',
+    },
+  ],
+  stack: [
+    'Python',
+    'FastAPI',
+    'Django / DRF',
+    'Groq & Gemini AI',
+    'Neon PostgreSQL',
+    'pgvector',
+    'Redis Streams',
+    'Celery',
+    'React',
+    'TypeScript',
+    'Docker',
+  ],
+};
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
@@ -106,16 +159,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
     categoryLabel: 'AI Systems · Python OS',
     year: '2026',
     featured: true,
-    scaleMetric: '63 commits · 766 source files',
+    scaleMetric: '63 commits · 993 repo files · 107 tests',
     problem:
       'Browser-sandboxed chatbots cannot observe local OS context, orchestrate desktop tools offline, or guarantee clean process cleanup without leaking orphaned audio/LLM workers.',
     solution:
-      'Architected Paradigm B process isolation separating a native PySide6 GUI host from a headless FastAPI/Uvicorn AI core guarded under a Win32 Kernel Job Object, running quantized GGUF models, Faster-Whisper STT, and a 14-agent swarm DAG planner.',
+      'Architected Paradigm B process isolation separating a native PySide6 GUI host (4D reactive orb) from a headless FastAPI/Uvicorn AI core guarded under a Win32 Kernel Job Object, running quantized GGUF models, Faster-Whisper STT, Tri-Hybrid Web Intelligence, and a 14-agent swarm DAG planner.',
     engineeringHighlights: [
-      'Strict process boundary: GUI host never imports torch, llama_cpp, or audio stacks; Core never touches PySide6.',
-      '4-mode tiered web intelligence router (Background Grounding, Browser Action, Deep Research, Direct Chat).',
-      'Reference-counted Windows CoreAudio ducking (-65% gain) with acoustic echo buffer and barge-in cancel.',
-      'SQLite WAL workflow memory cache storing validated multi-agent DAG plans in %LOCALAPPDATA%\\PulsarAI.',
+      'Strict process boundary: GUI host (<60 MB RAM) never imports torch, llama_cpp, or audio stacks; Core never touches PySide6.',
+      '4-mode Tri-Hybrid web intelligence router (Background Grounding <400ms, Browser Action, Deep Research, Direct Chat).',
+      'Unified 3-tier SQLite WAL memory, Hinglish temporal/command normalization (1,100+ rules), and pycaw (-65%) CoreAudio ducking.',
+      'Standalone C# Fluent Windows installer (PulsarSetup.exe) & SetWindowDisplayAffinity screen-share stealth mode.',
     ],
     stack: ['Python', 'FastAPI', 'PySide6', 'llama-cpp-python', 'Faster-Whisper', 'SQLite', 'React', 'Win32 API'],
     repoUrl: 'https://github.com/Diwakar-odds/Ai_Assistant',
@@ -610,6 +663,132 @@ router.patch('/orders/:id/status',
 );`,
     },
   },
+  {
+    id: 'tune-flow',
+    index: '09',
+    shortLabel: 'TuneFlow',
+    title: 'TuneFlow Audio Platform',
+    tagline: 'Full-Stack Music Streaming Suite with Web Audio 10-Band EQ & Live FFT Visualizer',
+    category: 'full-stack',
+    categoryLabel: 'Full-Stack · Web Audio',
+    year: '2025',
+    featured: false,
+    scaleMetric: '46 source files · 8.5K LOC · 7 commits',
+    problem:
+      'Standard web audio players wrap basic HTML5 <audio> tags without frequency shaping, real-time FFT spectrum feedback, or multi-source track importing and persisted presets.',
+    solution:
+      'Built a React 18 + TypeScript + Express + MongoDB streaming platform chaining 10 peaking BiquadFilterNodes (60 Hz–16 kHz) and a 2048-bin AnalyserNode inside Web Audio API, paired with custom EQ preset CRUD, Multer uploads, and URL import logging.',
+    engineeringHighlights: [
+      'Signal graph routes MediaElementSource -> 10 peaking BiquadFilterNodes -> GainNode -> 2048-FFT AnalyserNode.',
+      'Hardened Express API using Helmet security headers, express-rate-limit (100 req/15m), compression, and Mongoose schemas.',
+      'URL extraction & import logging pipeline alongside genre/favourite/playlist library views and Supabase/JWT auth.',
+    ],
+    stack: ['Node.js', 'Express', 'React', 'TypeScript', 'Web Audio API', 'Tone.js', 'MongoDB', 'Socket.io', 'Supabase'],
+    repoUrl: 'https://github.com/Diwakar-odds/Tune-FLow',
+    visualType: 'tune-flow',
+    architectureNodes: [
+      {
+        id: 'graph',
+        label: 'Web Audio Signal Graph',
+        role: 'DSP Chain',
+        detail: 'Chains MediaElementSource through 10 peaking BiquadFilterNodes (60 Hz–16 kHz) to GainNode.',
+      },
+      {
+        id: 'fft',
+        label: 'FFT Spectrum & Presets',
+        role: 'Visualization',
+        detail: '2048-size AnalyserNode drives live canvas frequencies alongside Hip-Hop/Jazz/Vocal/Custom presets.',
+      },
+      {
+        id: 'api',
+        label: 'Express + Helmet API',
+        role: 'Backend Core',
+        detail: 'Serves /api/songs, /api/playlists, /api/presets, /api/uploads, and /api/import with rate limiting.',
+      },
+      {
+        id: 'db',
+        label: 'MongoDB + ImportLogs',
+        role: 'Persistence',
+        detail: 'Stores tracks, custom EQ curves, user accounts, and multi-platform track import audit logs.',
+      },
+    ],
+    codeSnippet: {
+      filename: 'src/contexts/AudioContext.tsx',
+      language: 'typescript',
+      code: `const frequencies = [60, 170, 350, 1000, 3500, 5000, 10000, 12000, 14000, 16000];
+const eqNodes = frequencies.map((freq) => {
+  const filter = audioContextRef.current!.createBiquadFilter();
+  filter.type = 'peaking';
+  filter.frequency.setValueAtTime(freq, audioContextRef.current!.currentTime);
+  filter.Q.setValueAtTime(1, audioContextRef.current!.currentTime);
+  return filter;
+});
+// Route source -> 10-band EQ -> gainNode -> 2048 FFT analyser`,
+    },
+  },
+  {
+    id: 'chatflow',
+    index: '10',
+    shortLabel: 'ChatFlow',
+    title: 'ChatFlow Realtime Messenger',
+    tagline: 'MERN + Socket.io Real-Time Chat with Simple-Peer WebRTC Calling & Swagger Docs',
+    category: 'full-stack',
+    categoryLabel: 'Full-Stack · Real-Time',
+    year: '2025',
+    featured: false,
+    scaleMetric: '50 source files · 4.9K LOC · 3 commits',
+    problem:
+      'Modern messaging clones often stop at basic text polling instead of combining room-scoped WebSockets, P2P audio/video calling, rich media pickers, and documented backend APIs.',
+    solution:
+      'Engineered an Express 5 + MongoDB + Socket.io + React TypeScript messaging suite supporting room events (typing indicators, read receipts, instant broadcast), Simple-Peer WebRTC calls, client message encryption utilities, Giphy/Emoji-Mart, and Swagger UI at /docs.',
+    engineeringHighlights: [
+      'Socket.io event bus handling joinChat rooms, typing notifications, read receipts, and controller-dispatched newMessage emits.',
+      'Peer-to-peer WebRTC audio/video calling modal powered by simple-peer and browser MediaStream tracks.',
+      'Complete REST + Swagger OpenAPI UI (/docs) across users, groups, profiles, messages, and Multer avatar uploads.',
+    ],
+    stack: ['Node.js', 'Express', 'React', 'TypeScript', 'MongoDB', 'Socket.io', 'WebRTC', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/Diwakar-odds/Chatflow',
+    visualType: 'chatflow',
+    architectureNodes: [
+      {
+        id: 'ws',
+        label: 'Socket.io Event Bus',
+        role: 'Real-Time Sync',
+        detail: 'Manages joinChat rooms, live typing events, read receipts, and instant message broadcast.',
+      },
+      {
+        id: 'rtc',
+        label: 'Simple-Peer WebRTC',
+        role: 'P2P Calls',
+        detail: 'Establishes peer audio/video streams inside CallWindow with mute & call teardown.',
+      },
+      {
+        id: 'rest',
+        label: 'Express 5 + Swagger UI',
+        role: 'Backend & Docs',
+        detail: 'Routes /api/messages, /users, /profile, /groups backed by live OpenAPI spec at /docs.',
+      },
+      {
+        id: 'mongo',
+        label: 'MongoDB + Encryption',
+        role: 'Persistence',
+        detail: 'Persists encrypted message threads, group chats, JWT/bcrypt auth, and avatar uploads.',
+      },
+    ],
+    codeSnippet: {
+      filename: 'server/server.js',
+      language: 'javascript',
+      code: `const io = new Server(server, { cors: { origin: '*' } });
+io.on('connection', (socket) => {
+  socket.on('joinChat', (chatId) => socket.join(chatId));
+  socket.on('typing', ({ chatId, user }) => socket.to(chatId).emit('typing', { user }));
+  socket.on('read', ({ chatId, messageId, userId }) =>
+    socket.to(chatId).emit('read', { messageId, userId })
+  );
+});
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));`,
+    },
+  },
 ];
 
 export const OPEN_SOURCE_DATA = {
@@ -679,22 +858,25 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: '02 // Backend, Data & Infra',
     items: [
       { name: 'PostgreSQL', projectIds: ['code-review-ai', 'jobjugaad', 'smiley-brain'] },
+      { name: 'MongoDB / Mongoose', projectIds: ['tune-flow', 'chatflow'] },
       { name: 'SQLite / WAL', projectIds: ['pulsar', 'contextgap', 'ai-job-hunter'] },
       { name: 'Redis / Rate Limit', projectIds: ['jobjugaad'] },
       { name: 'Docker', projectIds: ['code-review-ai'] },
-      { name: 'NestJS / Node.js', projectIds: ['code-review-ai', 'smiley-brain', 'ollama-mcp'] },
-      { name: 'Supabase', projectIds: ['jobjugaad', 'tea-spill'] },
+      { name: 'NestJS / Node.js', projectIds: ['code-review-ai', 'smiley-brain', 'ollama-mcp', 'tune-flow', 'chatflow'] },
+      { name: 'Socket.io / WebRTC', projectIds: ['tune-flow', 'chatflow'] },
+      { name: 'Supabase', projectIds: ['jobjugaad', 'tea-spill', 'tune-flow'] },
     ],
   },
   {
     id: 'frontend-tools',
     title: '03 // Frontend & Developer Tooling',
     items: [
-      { name: 'TypeScript', projectIds: ['contextgap', 'code-review-ai', 'jobjugaad'] },
-      { name: 'React / Next.js', projectIds: ['pulsar', 'code-review-ai', 'jobjugaad', 'smiley-brain'] },
+      { name: 'TypeScript', projectIds: ['contextgap', 'code-review-ai', 'jobjugaad', 'tune-flow', 'chatflow'] },
+      { name: 'React / Next.js', projectIds: ['pulsar', 'code-review-ai', 'jobjugaad', 'smiley-brain', 'tune-flow', 'chatflow'] },
+      { name: 'Web Audio / Tone.js', projectIds: ['tune-flow'] },
       { name: 'VS Code Extension API', projectIds: ['contextgap'] },
-      { name: 'Tailwind CSS', projectIds: ['code-review-ai', 'jobjugaad'] },
-      { name: 'Vite / Vitest', projectIds: ['tea-spill'] },
+      { name: 'Tailwind CSS', projectIds: ['code-review-ai', 'jobjugaad', 'chatflow'] },
+      { name: 'Vite / Vitest', projectIds: ['tea-spill', 'tune-flow', 'chatflow'] },
       { name: 'PySide6 / Desktop', projectIds: ['pulsar'] },
     ],
   },
@@ -702,20 +884,20 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const TIMELINE = [
   {
-    year: '2026',
-    phase: 'Systems, Desktop AI & Open Source Scale',
-    location: 'Kanpur / Remote',
+    year: 'OCT 2026—JAN 2027',
+    phase: 'Full-Stack, Backend & AI Intern · Spiral Infra',
+    location: 'Team CogniBloom (Remote)',
     summary:
-      'Architected PULSAR (dual-process Windows AI companion with local GGUF + 14-agent DAG swarm), shipped 6 .vsix releases of ContextGap IDE sync, built Ollama MCP tooling & AI Code Review Studio, and contributed 197+ ECSoC26 open-source PRs across Python, AI, and TypeScript repos.',
-    tags: ['Paradigm B IPC', 'MCP', 'ECSoC26', 'SIH 2026 Blueprints'],
+      'Building production Python/FastAPI/DRF backends, Groq/Gemini Socratic SSE streaming, Neon pgvector HNSW, Celery + Redis Stream workers, OAuth 2.0/2FA security, and React/TypeScript Studio UIs alongside 197+ ECSoC26 OSS PRs and PULSAR OS.',
+    tags: ['Spiral Infra', 'FastAPI / DRF', 'pgvector', 'Celery + Redis', 'React + TS'],
   },
   {
-    year: '2025',
-    phase: 'Full-Stack Production & Applied Automation',
-    location: 'Kanpur Institute of Technology',
+    year: '2025—2026',
+    phase: 'Independent AI Systems & Open Source Scale',
+    location: 'Kanpur / GitHub',
     summary:
-      'Built Smiley Food App (83 commits, PostgreSQL + JWT/RBAC), Brain Buddy neuro-adaptive web platform, Tea Spill web + Capacitor Android app (125 commits), and AI Job Hunter automated ATS matcher + Telegram notifier.',
-    tags: ['PostgreSQL', 'FastAPI', 'React', 'Capacitor Android'],
+      'Architected PULSAR (dual-process Win32 + FastAPI + local GGUF 14-agent suite), packaged 6 .vsix releases of ContextGap, and shipped AI Job Hunter, Ollama MCP, AI Code Review Studio, TuneFlow, ChatFlow, Tea Spill (125 commits), and Smiley (83 commits).',
+    tags: ['PULSAR OS', 'MCP', 'ContextGap', 'TuneFlow', 'ChatFlow', 'ECSoC26'],
   },
   {
     year: '2023—2024',

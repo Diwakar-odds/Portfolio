@@ -59,7 +59,7 @@ export const ProjectArchive: React.FC<ProjectArchiveProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
           <div>
-            <div className="font-mono-label text-[var(--accent)]">// 02. COMPLETE SYSTEMS ARCHIVE</div>
+            <div className="font-mono-label text-[var(--accent)]">// 03. COMPLETE SYSTEMS ARCHIVE</div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1">
               Engineering <span className="font-serif-italic font-normal">Ledger</span>
             </h2>

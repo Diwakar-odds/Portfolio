@@ -9,6 +9,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
+  { href: '#experience', label: 'Experience' },
   { href: '#work', label: 'Systems' },
   { href: '#archive', label: 'Archive' },
   { href: '#cli', label: 'CLI' },
@@ -78,12 +79,12 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenPale
             <span>DIWAKAR.DEV</span>
           </a>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors no-underline"
+                className="px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors no-underline whitespace-nowrap"
               >
                 {item.label}
               </a>

@@ -7,6 +7,7 @@ import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { ExperienceSection } from './components/ExperienceSection';
 import { FeaturedRail } from './components/FeaturedRail';
 import { ProjectArchive } from './components/ProjectArchive';
 import { TerminalDossier } from './components/TerminalDossier';
@@ -137,6 +138,8 @@ export function App() {
           onSelectProject={setSelectedProject}
           onSetCursor={setCursorLabel}
         />
+
+        <ExperienceSection />
 
         <FeaturedRail
           onSelectProject={setSelectedProject}

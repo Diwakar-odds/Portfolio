@@ -140,7 +140,7 @@ export const AboutTimeline: React.FC = () => {
           {/* Right Column: Concise Narrative + Compact Single-Viewport Timeline */}
           <div className="lg:col-span-8 space-y-4">
             <div>
-              <div className="font-mono-label text-[var(--accent)]">// 06. BACKGROUND &amp; TRAJECTORY</div>
+              <div className="font-mono-label text-[var(--accent)]">// 07. BACKGROUND &amp; TRAJECTORY</div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1 leading-tight">
                 From Console Scripts to <span className="font-serif-italic font-normal">Autonomous Systems</span>
               </h2>
