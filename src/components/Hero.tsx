@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight, Pause, Play, Terminal } from 'lucide-react';
 import { MARQUEE_TOKENS, PROFILE, PROJECTS, type ProjectCaseStudy } from '../data/portfolioData';
 import { ProjectVisual } from './ProjectVisuals';
+import { VariableProximityText } from './VariableProximityText';
 
 interface HeroProps {
   ready: boolean;
@@ -12,6 +13,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor }) => {
   const heroRef = useRef<HTMLElement>(null);
+  const nameHeadingRef = useRef<HTMLHeadingElement>(null);
   const featuredHeroSystems = PROJECTS.slice(0, 4);
   const [activeTab, setActiveTab] = useState(0);
   const [marqueePaused, setMarqueePaused] = useState(false);
@@ -106,10 +108,31 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
               // 00. PYTHON BACKEND &amp; AI SYSTEMS ENGINEER
             </div>
 
-            <h1 className="hero-stagger text-hero-xl font-bold tracking-tight text-[var(--ink-primary)] uppercase">
-              <span className="block">{PROFILE.headlineLine1}</span>
+            <h1
+              ref={nameHeadingRef}
+              className="hero-stagger text-hero-xl tracking-tight text-[var(--ink-primary)] uppercase cursor-default select-none"
+            >
+              <span className="block">
+                <VariableProximityText
+                  label={PROFILE.headlineLine1}
+                  containerRef={nameHeadingRef}
+                  fromWeight={380}
+                  toWeight={700}
+                  radius={140}
+                  falloff="gaussian"
+                  accentBlendPercent={40}
+                />
+              </span>
               <span className="flex items-baseline justify-between gap-3 flex-wrap sm:flex-nowrap">
-                <span>{PROFILE.headlineLine2}</span>
+                <VariableProximityText
+                  label={PROFILE.headlineLine2}
+                  containerRef={nameHeadingRef}
+                  fromWeight={380}
+                  toWeight={700}
+                  radius={140}
+                  falloff="gaussian"
+                  accentBlendPercent={40}
+                />
                 <span className="font-mono text-xs sm:text-sm font-normal tracking-wider text-[var(--ink-muted)] whitespace-nowrap">
                   [B.Tech CSE ’27]
                 </span>
