@@ -110,28 +110,25 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
 
             <h1
               ref={nameHeadingRef}
+              style={{ fontFamily: "'Roboto Flex', var(--font-display), sans-serif" }}
               className="hero-stagger text-hero-xl tracking-tight text-[var(--ink-primary)] uppercase cursor-default select-none"
             >
               <span className="block">
                 <VariableProximityText
                   label={PROFILE.headlineLine1}
                   containerRef={nameHeadingRef}
-                  fromWeight={380}
-                  toWeight={700}
-                  radius={140}
+                  radius={150}
                   falloff="gaussian"
-                  accentBlendPercent={40}
+                  accentBlendPercent={44}
                 />
               </span>
               <span className="flex items-baseline justify-between gap-3 flex-wrap sm:flex-nowrap">
                 <VariableProximityText
                   label={PROFILE.headlineLine2}
                   containerRef={nameHeadingRef}
-                  fromWeight={380}
-                  toWeight={700}
-                  radius={140}
+                  radius={150}
                   falloff="gaussian"
-                  accentBlendPercent={40}
+                  accentBlendPercent={44}
                 />
                 <span className="font-mono text-xs sm:text-sm font-normal tracking-wider text-[var(--ink-muted)] whitespace-nowrap">
                   [B.Tech CSE ’27]
