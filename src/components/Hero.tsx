@@ -115,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSetCursor }) => {
                   accentBlendPercent={44}
                 />
               </span>
-              <span className="flex items-baseline justify-between gap-4 flex-wrap sm:flex-nowrap">
+              <span className="inline-flex items-baseline gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap">
                 <VariableProximityText
                   label={PROFILE.headlineLine2}
                   containerRef={nameHeadingRef}
@@ -123,7 +123,10 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSetCursor }) => {
                   falloff="gaussian"
                   accentBlendPercent={44}
                 />
-                <span className="font-mono text-xs sm:text-sm font-normal tracking-wider text-[var(--ink-muted)] whitespace-nowrap">
+                <span
+                  data-btech-badge
+                  className="font-mono text-xs sm:text-sm font-normal tracking-wider text-[var(--ink-muted)] whitespace-nowrap"
+                >
                   [B.Tech CSE ’27]
                 </span>
               </span>
