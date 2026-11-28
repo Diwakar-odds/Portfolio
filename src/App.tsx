@@ -135,7 +135,6 @@ export function App() {
       <main id="main-content">
         <Hero
           ready={preloaderDone}
-          onSelectProject={setSelectedProject}
           onSetCursor={setCursorLabel}
         />
 

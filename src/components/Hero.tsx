@@ -1,25 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight, Pause, Play, Terminal } from 'lucide-react';
-import { MARQUEE_TOKENS, PROFILE, PROJECTS, type ProjectCaseStudy } from '../data/portfolioData';
-import { ProjectVisual } from './ProjectVisuals';
+import { MARQUEE_TOKENS, PROFILE } from '../data/portfolioData';
 import { VariableProximityText } from './VariableProximityText';
 
 interface HeroProps {
   ready: boolean;
-  onSelectProject: (project: ProjectCaseStudy) => void;
   onSetCursor: (label: string | null) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor }) => {
+export const Hero: React.FC<HeroProps> = ({ ready, onSetCursor }) => {
   const heroRef = useRef<HTMLElement>(null);
   const nameHeadingRef = useRef<HTMLHeadingElement>(null);
-  const featuredHeroSystems = PROJECTS.slice(0, 4);
-  const [activeTab, setActiveTab] = useState(0);
   const [marqueePaused, setMarqueePaused] = useState(false);
   const [typedRole, setTypedRole] = useState('');
-
-  const activeProject = featuredHeroSystems[activeTab];
 
   // Classic letter-by-letter role typewriter (starts typing immediately on load)
   useEffect(() => {
@@ -84,9 +78,9 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
     <section
       id="top"
       ref={heroRef}
-      className="relative pt-14 pb-0 sm:pt-15 border-b border-[var(--border-hairline)] swiss-grid-bg"
+      className="relative pt-14 pb-0 sm:pt-15 border-b border-[var(--border-hairline)] swiss-grid-bg lg:min-h-[100dvh] lg:flex lg:flex-col lg:justify-between"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-8 flex-1 flex flex-col justify-between">
         {/* Top Metadata Status Bar */}
         <div className="hero-stagger flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-hairline)]">
           <div className="inline-flex items-center gap-2.5 font-mono-label text-[var(--ink-secondary)]">
@@ -100,10 +94,9 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
           </div>
         </div>
 
-        {/* Main 12-Column Swiss Architectural Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 pt-3.5 sm:pt-4 items-center">
-          {/* Left 7 Columns: Monumental Typographic Statement */}
-          <div className="lg:col-span-7 space-y-2.5">
+        {/* Focused Swiss Typographic Statement (clean open front page) */}
+        <div className="my-auto py-4 sm:py-6">
+          <div className="max-w-3xl space-y-3">
             <div className="hero-stagger font-mono-label text-[var(--accent)]">
               // 00. PYTHON BACKEND &amp; AI SYSTEMS ENGINEER
             </div>
@@ -122,7 +115,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
                   accentBlendPercent={44}
                 />
               </span>
-              <span className="flex items-baseline justify-between gap-3 flex-wrap sm:flex-nowrap">
+              <span className="flex items-baseline justify-between gap-4 flex-wrap sm:flex-nowrap">
                 <VariableProximityText
                   label={PROFILE.headlineLine2}
                   containerRef={nameHeadingRef}
@@ -191,74 +184,10 @@ export const Hero: React.FC<HeroProps> = ({ ready, onSelectProject, onSetCursor 
               </a>
             </div>
           </div>
-
-          {/* Right 5 Columns: Live Interactive Architecture Switcher */}
-          <div className="lg:col-span-5 hero-stagger">
-            <div className="swiss-card border border-[var(--border-strong)] bg-[var(--bg-surface)]">
-              <div
-                role="tablist"
-                aria-label="Quick system inspector"
-                className="grid grid-cols-4 border-b border-[var(--border-hairline)]"
-              >
-                {featuredHeroSystems.map((sys, idx) => {
-                  const selected = idx === activeTab;
-                  return (
-                    <button
-                      key={sys.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setActiveTab(idx)}
-                      className={`py-2 px-2 text-left border-r last:border-r-0 border-[var(--border-hairline)] font-mono text-[11px] transition-colors cursor-pointer ${
-                        selected
-                          ? 'bg-[var(--bg-elevated)] text-[var(--accent)] font-semibold'
-                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                      }`}
-                    >
-                      <div>{sys.index}</div>
-                      <div className="truncate text-[10px] mt-0.5">{sys.shortLabel}</div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="p-3.5 space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-mono text-[11px] text-[var(--accent)]">{activeProject.categoryLabel}</div>
-                    <h2 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] mt-0.5">
-                      {activeProject.title}
-                    </h2>
-                  </div>
-                  <span className="font-mono text-[11px] px-2 py-0.5 border border-[var(--border-hairline)] text-[var(--ink-secondary)]">
-                    {activeProject.year}
-                  </span>
-                </div>
-
-                <ProjectVisual visualType={activeProject.visualType} compact />
-
-                <p className="text-xs text-[var(--ink-secondary)] leading-snug line-clamp-2">{activeProject.tagline}</p>
-
-                <div className="flex items-center justify-between pt-2 border-t border-[var(--border-hairline)]">
-                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">{activeProject.scaleMetric}</span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(activeProject)}
-                    onMouseEnter={() => onSetCursor('INSPECT')}
-                    onMouseLeave={() => onSetCursor(null)}
-                    className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer"
-                  >
-                    <span>Inspect Specs</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Key Proof Metrics Strip */}
-        <div className="hero-stagger grid grid-cols-2 lg:grid-cols-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] mt-3.5">
+        <div className="hero-stagger grid grid-cols-2 lg:grid-cols-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           {[
             { label: 'Active Internship', value: 'Spiral Infra', sub: 'Team CogniBloom · Oct ’26–Jan ’27' },
             { label: 'Core Desktop AI Suite', value: '993 Files', sub: 'PULSAR 14-Agent OS' },
