@@ -206,7 +206,7 @@ export const ContactFooter: React.FC = () => {
           </div>
 
           <div className="pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[var(--ink-muted)]">
-            <span>© 2026 Diwakar Chaurasia · B.Tech CSE, KIT Kanpur</span>
+            <span>© 2026 Diwakar Chaurasia · B.Tech CSE</span>
             <span>ENGINEERED WITH REACT, TYPESCRIPT, GSAP &amp; LENIS</span>
           </div>
         </div>
