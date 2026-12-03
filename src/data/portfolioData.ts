@@ -64,7 +64,7 @@ export const PROFILE = {
     cgpa: '7.5 / 10',
   },
   availability: 'Open for Python Backend & AI Engineering Internships / 2027 Roles',
-  email: 'diwakar7412@gmail.com',
+  email: 'bdiwakar1947@gmail.com',
   github: 'https://github.com/Diwakar-odds',
   linkedin: 'https://www.linkedin.com/in/diwakar-chaurasia2530',
   leetcode: 'https://leetcode.com/u/Diwakar_chaurasia/',
